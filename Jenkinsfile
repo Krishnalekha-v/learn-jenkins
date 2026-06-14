@@ -1,5 +1,7 @@
 pipeline {
-    agent any
+    agent {
+        label 'AGENT-1' 
+    }
     stages {
         stage('Build') {
             steps {
@@ -20,6 +22,7 @@ pipeline {
     post { 
         always { 
             echo 'This section runs always'
+            deletDir()
         }
         success{
             echo 'this is success'
